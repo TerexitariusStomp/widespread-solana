@@ -6,6 +6,7 @@
   "description": "Widespread on Solana — PYUSD bounty escrow + content-hash anchored payouts on devnet",
   "scripts": {
     "demo": "node src/demo.js",
+    "market-demo": "node src/resolution-demo.js",
     "payout": "node src/payout.js",
     "anchor": "node src/anchor.js",
     "test": "node --test test/*.test.mjs"

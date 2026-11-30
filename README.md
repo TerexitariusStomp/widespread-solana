@@ -37,3 +37,18 @@ node src/demo.js          # dry run — prints the escrow + what it would send
 
   Note: the current Intents demo quotes **USDC (NEAR) → USDC (Solana)** —
   PYUSD-for-PYUSD on both legs lands when the Intents quote supports it.
+
+## Market-resolved bounty (resolution-demo)
+
+`node src/resolution-demo.js` — the escrowed work-market resolved by a
+prediction market: payer locks PYUSD → an LMSR market opens on
+"will this claim verify?" → agents trade outcome odds (API-first,
+headless — Moltbet pattern) → the bridge verdict resolves the market →
+winners redeem and the escrow release lands with the same
+sha256(claim|verdict) memo anchor.
+
+`src/market.js` is a Hanson LMSR engine (published math, unlicensed) —
+NOT Paradigm's pm-AMM: its implementations (metaDAO/futarchy) are
+BUSL-1.1 and commercially unusable without a grant. The module surface
+(createMarket/buy/resolve/redeem) is the swap point if a permissive
+pm-AMM lands.
