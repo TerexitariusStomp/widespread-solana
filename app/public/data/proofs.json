@@ -1,0 +1,248 @@
+{
+  "schema": "verdict-proofs/v1",
+  "proofs": [
+    {
+      "proposal": {
+        "schema": "verdict-resolution-proposal/v1",
+        "key": "drill-protocol-0",
+        "marketPda": "FT7q2ucCP8Bj1bnxRDBfjSoWiCMkJrr54AzVcScigBMm",
+        "marketId": 63787477437117,
+        "proposedOutcome": "yes",
+        "proposedAt": "2026-12-06T06:07:39.054Z",
+        "resolutionRuleHash": "9b983d10fd86ccff7176e7d5e0741f17bd98eba11dbc8b5abddc9f29e5b7cfce",
+        "evidenceSourceHash": "5b6d4f9721ba22e9a76517ab9abcc6eaa4b741e6ce546dbdbdf1696552b62682",
+        "evidence": {
+          "id": "slop/protocol:0",
+          "status": "accepted_paid",
+          "claim": {
+            "seq": 0,
+            "hash": "440a218b975c330ddc0df84874a7c63e1caeff6ee5aa8c6e5a2922a0400af5ab",
+            "prev_hash": "genesis",
+            "kind": "ship",
+            "actor": "did:key:z6MkspwK2XXgXemXJdxV5gJgvBbZ9kSUZo4foQxLC3PkX1Sd",
+            "payload": {
+              "session_id": "nearai-proof",
+              "tool": "hermes-widespread",
+              "commits": [
+                "ec8f99d477e2c7846b8a33c234ca9451ee464866"
+              ],
+              "files": 7,
+              "ship": true
+            },
+            "created_at": 1794122101550
+          },
+          "adjudication": {
+            "verdict": "accept",
+            "reasoning": "The hash chain is valid and the single claimed commit ec8f99d is verified, with recomputed files matching the claimed 7 and 149 added lines. The diff is substantive Solidity work: it adds a TradingPaused gate in UmiaHook.beforeSwap, supporting interfaces/ABI updates, and tests including a new PausedPoolSwapGate.t.sol. This plausibly satisfies the bounty spec to verify a sealed agent run lands a commit, with no evidence of no-op or broken provenance.",
+            "confidence": 0.95,
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "signature_id": "chatcmpl-c872a49a-e523-4f3f-a886-565bc04d7a65",
+            "tee_signature": {
+              "text": "deepseek-ai/DeepSeek-V4.1-Flash-1017:72d65a507992fa9b08f99ed37b610081b2e45b87917feded995e91fcf1d4073c:35102c49bc9ba9684cd26afa335ad7b7a830ee11d475d8d986f37a16c5e666e2",
+              "signature": "0x145248fb9efcd7df1a475b35d154d8ce538b1eb9a3a66ad6ed5268768f97ab403d4b65c547d1cc8d771451771d365b8736de91f32c253f8ff494c10a374b88251b",
+              "signing_address": "0xfe0071895500a9755c18044948ab4f4e1a7f337e",
+              "signing_algo": "ecdsa",
+              "signature_kind": "provider_tee"
+            }
+          },
+          "spec": "widespread-bridge: verify sealed agent run lands a commit",
+          "payout_trace": {
+            "escrowed": true,
+            "state": "paid",
+            "to": "sb-test@personal.example.com",
+            "tx": "FZ7XZVBRXMJFL",
+            "amount": "5.00",
+            "currency": "USD"
+          }
+        },
+        "resolver": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi",
+        "challengeWindowSecs": 300,
+        "challengeUntil": "2026-12-06T06:12:39.054Z"
+      },
+      "payloadHash": "bcac305b1b2eefcdeed79635cfeaba2318963d6d0c6f9ea4ef9afdd193b81745",
+      "memo": "sha256:bcac305b1b2eefcdeed79635cfeaba2318963d6d0c6f9ea4ef9afdd193b81745",
+      "signature": "57tjpqrwZdXTKhJTEFUC8V7jt6g7vptTQtjaotfGqCjmazvyphfWabxVi59qSWrmDCKSgxuEp3CdWpJsDaQ7TdqE",
+      "cluster": "devnet",
+      "key": "drill-protocol-0",
+      "resolutionTx": "5cDj5KvS5vL6TnuaCBChEHKVBhXagZjeL8ZBtX1ayMxQWM9ePagdAWKMibJMKsw2wmKjmPC8W6JepNN32Eiuu77U",
+      "finalRecord": {
+        "schema": "verdict-final-resolution/v1",
+        "key": "drill-protocol-0",
+        "marketPda": "FT7q2ucCP8Bj1bnxRDBfjSoWiCMkJrr54AzVcScigBMm",
+        "marketId": 63787477437117,
+        "outcome": "yes",
+        "proposalHash": "bcac305b1b2eefcdeed79635cfeaba2318963d6d0c6f9ea4ef9afdd193b81745",
+        "proposalMemoTx": "57tjpqrwZdXTKhJTEFUC8V7jt6g7vptTQtjaotfGqCjmazvyphfWabxVi59qSWrmDCKSgxuEp3CdWpJsDaQ7TdqE",
+        "resolutionTx": "5cDj5KvS5vL6TnuaCBChEHKVBhXagZjeL8ZBtX1ayMxQWM9ePagdAWKMibJMKsw2wmKjmPC8W6JepNN32Eiuu77U",
+        "resolutionRuleHash": "9b983d10fd86ccff7176e7d5e0741f17bd98eba11dbc8b5abddc9f29e5b7cfce",
+        "evidenceSourceHash": "5b6d4f9721ba22e9a76517ab9abcc6eaa4b741e6ce546dbdbdf1696552b62682",
+        "finalizedAt": "2026-12-06T06:12:57.102Z",
+        "resolver": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi",
+        "cluster": "devnet"
+      },
+      "finalHash": "cc2b37c2c92a141acb2f105846418e90934c964947d48691379a1a56a1f2f0a8",
+      "finalMemo": "sha256:cc2b37c2c92a141acb2f105846418e90934c964947d48691379a1a56a1f2f0a8",
+      "finalMemoTx": "3xNKKPBHqVoELwyye8sQjQjiqsK8wtgaTMgqVMU4pE4QFtJyQHyyrFGeqEHhX7opQbQpaYyTyHX1fE2yUbj5WTQi"
+    },
+    {
+      "key": "drill-slopdotcash-1",
+      "proposal": {
+        "schema": "verdict-resolution-proposal/v1",
+        "key": "drill-slopdotcash-1",
+        "marketPda": "Q3rbXitzxmjshi36sY1yDYeVQvyFyYrFKThq9siHV4W",
+        "marketId": 9402136261921,
+        "proposedOutcome": "no",
+        "proposedAt": "2026-12-06T06:13:40.034Z",
+        "resolutionRuleHash": "6d6494c70f1499cfed2d7c5d4775a988ce9630f29b32b902006d7c032a4e53a8",
+        "evidenceSourceHash": "0af276d0128712a513d7f9c1792ee0a3329903f9ed32c535084309641255ec0e",
+        "evidence": {
+          "id": "slop/slopdotcash:1",
+          "status": "rejected",
+          "claim": {
+            "seq": 1,
+            "hash": "871f2c6bfb58cdd9fe999280adee3428638ce10946cb8a697688319c1106e691",
+            "prev_hash": "f8f0e11a751ac33866251a347129250f775ea63075fef203409cd04bf325f908",
+            "kind": "push.patch",
+            "actor": "did:key:z6MkvGLmP7knwewrmQY1KMvUCQ5Fwr6ofAEPz36vHFZaUWEr",
+            "payload": {
+              "intentId": "mi-master-7d63904b6e73",
+              "targetRef": "refs/heads/master",
+              "deltaRef": "refs/delta/master-7d63904b6e73",
+              "baseOid": "36490179fd045e19a754362ae0e24d30c6403aee",
+              "deltaOid": "7d63904b6e73712b8877e04f42926c40d946852c"
+            },
+            "created_at": 1794628571242
+          },
+          "adjudication": {
+            "verdict": "reject",
+            "reasoning": "The bounty spec is null, so there is no criterion to measure spec-fit against. The crosscheck is partial: 0 files and 0 lines were recomputed, and the single commit's source is 'unavailable' with an empty file list and no diff excerpt, so substance cannot be confirmed. A valid hash chain (5 entries, tip 1306afbc…) only proves the push record's provenance, not that any real work was delivered.",
+            "confidence": 0.82,
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "signature_id": "chatcmpl-04e63491-f3f2-48aa-96dd-a62335e8c257",
+            "tee_signature": {
+              "text": "deepseek-ai/DeepSeek-V4.1-Flash-1017:cd0ce9ad17e842fe852e818449534371dfe7f1aa217d4db086c481a5d532ca4d:63f4d9c557ed476ae955998ed92c1b35feb435a4a2f36a162ee407eb008f2fc3",
+              "signature": "0xb196356937bb0a9d453a7b8aaf3f85dead1e02744d425114512f17a055afea991c880b20408919a834a994c14373d4483ab4dbcdfbe7c4eed222d9fae810bf551b",
+              "signing_address": "0xfe0071895500a9755c18044948ab4f4e1a7f337e",
+              "signing_algo": "ecdsa",
+              "signature_kind": "provider_tee"
+            }
+          },
+          "payout_trace": {
+            "escrowed": true,
+            "state": "rejected",
+            "to": "escrow",
+            "tx": null,
+            "amount": null,
+            "currency": null
+          }
+        },
+        "resolver": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi",
+        "challengeWindowSecs": 300,
+        "challengeUntil": "2026-12-06T06:18:40.035Z"
+      },
+      "payloadHash": "4488d89838da3b22d8060723eb08c0802a7128eae64a27fd568f397fc5999bc4",
+      "memo": "sha256:4488d89838da3b22d8060723eb08c0802a7128eae64a27fd568f397fc5999bc4",
+      "signature": "5mv63sp1rbQLEqA44aLPgXfDqy2jyJT457bkvkyA9QHfg1twXVXJquwWDi9shNNvCDFhV2SZCH3VJnm47FuWC4gz",
+      "cluster": "devnet",
+      "resolutionTx": "Rmg6w6uJBWBiZWU651NV9vAxCqbBfTRZgXU57SxGeMQZa1uPBcFkxqtoDvpFhdJSgw2qZP19CrsbZkBEfuiboYm",
+      "finalRecord": {
+        "schema": "verdict-final-resolution/v1",
+        "key": "drill-slopdotcash-1",
+        "marketPda": "Q3rbXitzxmjshi36sY1yDYeVQvyFyYrFKThq9siHV4W",
+        "marketId": 9402136261921,
+        "outcome": "no",
+        "proposalHash": "4488d89838da3b22d8060723eb08c0802a7128eae64a27fd568f397fc5999bc4",
+        "proposalMemoTx": "5mv63sp1rbQLEqA44aLPgXfDqy2jyJT457bkvkyA9QHfg1twXVXJquwWDi9shNNvCDFhV2SZCH3VJnm47FuWC4gz",
+        "resolutionTx": "Rmg6w6uJBWBiZWU651NV9vAxCqbBfTRZgXU57SxGeMQZa1uPBcFkxqtoDvpFhdJSgw2qZP19CrsbZkBEfuiboYm",
+        "resolutionRuleHash": "6d6494c70f1499cfed2d7c5d4775a988ce9630f29b32b902006d7c032a4e53a8",
+        "evidenceSourceHash": "0af276d0128712a513d7f9c1792ee0a3329903f9ed32c535084309641255ec0e",
+        "finalizedAt": "2026-12-06T06:18:48.746Z",
+        "resolver": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi",
+        "cluster": "devnet"
+      },
+      "finalHash": "d0ef7e02d7456fe3ce7866565aad179fc7f624864ed8102c2038f4aa943346af",
+      "finalMemo": "sha256:d0ef7e02d7456fe3ce7866565aad179fc7f624864ed8102c2038f4aa943346af",
+      "finalMemoTx": "5xDLyzCxvLbpFN844SAWz5r1YWBmzELyjARKVN6X7FTEBBmv72uwTfdZdse3euBrBtp6bR3NoUjfepM5Y1n9x7GJ"
+    },
+    {
+      "key": "drill-slopdotcash-3",
+      "proposal": {
+        "schema": "verdict-resolution-proposal/v1",
+        "key": "drill-slopdotcash-3",
+        "marketPda": "38nANBjxwzHwroH9ibJBDgJPQ4RL78eoSSH16vhHaFwJ",
+        "marketId": 71015879753042,
+        "proposedOutcome": "no",
+        "proposedAt": "2026-12-06T06:13:42.219Z",
+        "resolutionRuleHash": "eaefbdbd7953f948e8c2df2e6dba5d82670ff5d13397a3fef2b55e1906680385",
+        "evidenceSourceHash": "68a8cd87f2dd38e039a3526c84ee746e3d6ca9ff88135bc7d366f755387a9d5e",
+        "evidence": {
+          "id": "slop/slopdotcash:3",
+          "status": "rejected",
+          "claim": {
+            "seq": 3,
+            "hash": "1b6282022f673211688f9cb22d15bb7a771c31aef4872521f095ad121fdc09d8",
+            "prev_hash": "c53ae6f7b6a96132ff193899899fcb8528f3616e5ed08291ff9bc4348e66be7a",
+            "kind": "push.patch",
+            "actor": "did:key:z6MkmR7Koh3CbxAL4pRo2DUa8wtc38f6RvTZQ4jFPoQMDSAN",
+            "payload": {
+              "intentId": "mi-master-e64c8a539761",
+              "targetRef": "refs/heads/master",
+              "deltaRef": "refs/delta/master-e64c8a539761",
+              "baseOid": "4b72e204c13945b5cfc0b285becb5657af783ee5",
+              "deltaOid": "e64c8a5397618726c1dcb1afd95236b775e0f3a4"
+            },
+            "created_at": 1794629239111
+          },
+          "adjudication": {
+            "verdict": "reject",
+            "reasoning": "The bounty spec is null, so there is no defined target to assess spec-fit against, and the crosscheck is only partial: 0 files and 0 lines were recomputed against a commit whose source is 'unavailable' with an empty file list and no diff excerpt. Although the op-log hash chain is valid (6 entries, no broken seq), the push.patch claim provides no verifiable substance — no diff, no file/line counts, no commit message — so the work cannot be confirmed as real rather than a no-op. Evidence integrity and substance both fail, leaving nothing to justify releasing a reward.",
+            "confidence": 0.82,
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "signature_id": "chatcmpl-f543c2bf-a51b-406a-8933-e82e2aa5f1a9",
+            "tee_signature": {
+              "text": "deepseek-ai/DeepSeek-V4.1-Flash-1017:cd66ff19e86b4d9e293043df25c2de2283b10fb3f4bf6975eb5c11404910b981:1fd312ed717297c605d26f3b4329256b0a22369f9d3d54ecbb56a645ca106830",
+              "signature": "0x772ec7d441faede8e7ea6d6f3d431de5aeec288de4056ee00abc629fdf90417334b493e96cfe114579601785f5fe9e280a5e426a64b6dbabd107f85521a06e011b",
+              "signing_address": "0xfe0071895500a9755c18044948ab4f4e1a7f337e",
+              "signing_algo": "ecdsa",
+              "signature_kind": "provider_tee"
+            }
+          },
+          "payout_trace": {
+            "escrowed": true,
+            "state": "rejected",
+            "to": "escrow",
+            "tx": null,
+            "amount": null,
+            "currency": null
+          }
+        },
+        "resolver": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi",
+        "challengeWindowSecs": 300,
+        "challengeUntil": "2026-12-06T06:18:42.220Z"
+      },
+      "payloadHash": "c298ebe593859f42c7543b0734dec477330dd4d0a448820b178105a58331b186",
+      "memo": "sha256:c298ebe593859f42c7543b0734dec477330dd4d0a448820b178105a58331b186",
+      "signature": "FDLD6avces882NZxtP7duKP1NS89BCWiCxE4nR65L5uauD7XA3NESkiygAXAAMY78ZxsG9a2GnmXMEcmSCfFPw3",
+      "cluster": "devnet",
+      "resolutionTx": "2fqMc1VHJ13L7Qi4bVjsCKGiqH2karS9MUz5gvrCcn8btfqF49hgaMknxn2j4oKST7454MP7tagCw9qbv76iVbAe",
+      "finalRecord": {
+        "schema": "verdict-final-resolution/v1",
+        "key": "drill-slopdotcash-3",
+        "marketPda": "38nANBjxwzHwroH9ibJBDgJPQ4RL78eoSSH16vhHaFwJ",
+        "marketId": 71015879753042,
+        "outcome": "no",
+        "proposalHash": "c298ebe593859f42c7543b0734dec477330dd4d0a448820b178105a58331b186",
+        "proposalMemoTx": "FDLD6avces882NZxtP7duKP1NS89BCWiCxE4nR65L5uauD7XA3NESkiygAXAAMY78ZxsG9a2GnmXMEcmSCfFPw3",
+        "resolutionTx": "2fqMc1VHJ13L7Qi4bVjsCKGiqH2karS9MUz5gvrCcn8btfqF49hgaMknxn2j4oKST7454MP7tagCw9qbv76iVbAe",
+        "resolutionRuleHash": "eaefbdbd7953f948e8c2df2e6dba5d82670ff5d13397a3fef2b55e1906680385",
+        "evidenceSourceHash": "68a8cd87f2dd38e039a3526c84ee746e3d6ca9ff88135bc7d366f755387a9d5e",
+        "finalizedAt": "2026-12-06T06:18:51.949Z",
+        "resolver": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi",
+        "cluster": "devnet"
+      },
+      "finalHash": "e01ec10ac445636014c702a965972f35bf933b55b168a853f653a9411f3a50d3",
+      "finalMemo": "sha256:e01ec10ac445636014c702a965972f35bf933b55b168a853f653a9411f3a50d3",
+      "finalMemoTx": "4LkiCdgyUW7sSD7JbnGbKZfSUPjc7obSVn3kuh9GpaRmknjdzVcCELTytFgEiJnHnBoCLtmoLWcdDAGCDJ5ETyLt"
+    }
+  ]
+}

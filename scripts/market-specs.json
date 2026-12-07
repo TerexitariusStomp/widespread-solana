@@ -1,0 +1,223 @@
+[
+  {
+    "key": "live-wide-market-1",
+    "kind": "live",
+    "name": "Will Widespread market 1 still hold its escrow at the deadline?",
+    "question": "Will funded Widespread market 1 still be open with positive escrow at 2026-12-08 22:00 UTC?",
+    "widespread": {
+      "type": "market",
+      "id": "1",
+      "spec": "Ship a working npm run smoke for widespread-mcp: starts the stdio server, calls wide_bounties via the remote catalog, exits 0 with the tool count printed. PR into the monorepo."
+    },
+    "endsAt": "2026-12-08T22:00:00.000Z",
+    "initialPriceBps": 4200,
+    "depositUsdc": 35,
+    "resolution": {
+      "yes": "At 2026-12-08 22:00 UTC, GET /api/markets?market_id=1 returns market.status=\"open\" and market.locked > 0.",
+      "no": "At the deadline the market is paid, cancelled, has zero locked escrow, or the authoritative market record is unavailable/ambiguous.",
+      "sources": [
+        "https://widespread.fyi/api/markets?market_id=1"
+      ],
+      "evidenceSchema": [
+        "market id",
+        "status",
+        "locked escrow amount",
+        "snapshot timestamp",
+        "canonical snapshot hash"
+      ],
+      "fallback": "If the direct market record is unavailable or ambiguous at the deadline, resolve NO rather than exercising discretion.",
+      "challengeWindowSecs": 1800
+    },
+    "risk": {
+      "evidenceQuote": "publicly queryable Widespread market record and escrow state",
+      "D1": {
+        "level": 4,
+        "reasoning": "The outcome is whether an institutional work market has completed its escrow lifecycle."
+      },
+      "D2": {
+        "level": 2,
+        "reasoning": "A claimant may learn about a pending payout before the public record updates."
+      },
+      "D3": {
+        "level": 5,
+        "reasoning": "The devnet MVP has no technical insider-trading restriction."
+      },
+      "D4": {
+        "level": 3,
+        "reasoning": "The status is exposed through a public API backed by the on-chain market, with some operational publication delay."
+      },
+      "D5": {
+        "level": 2,
+        "reasoning": "No trader can unilaterally fabricate the on-chain escrow status, though the resolver/claim process can affect settlement."
+      }
+    }
+  },
+  {
+    "key": "drill-protocol-0",
+    "kind": "historical-drill",
+    "name": "Drill: did slop/protocol claim 0 verify?",
+    "question": "Did Widespread claim slop/protocol:0 receive an accept verdict?",
+    "widespread": {
+      "type": "claim",
+      "id": "slop/protocol:0",
+      "repo": "slop/protocol",
+      "seq": 0
+    },
+    "durationSecs": 420,
+    "initialPriceBps": 5000,
+    "depositUsdc": 20,
+    "expectedOutcome": "yes",
+    "resolution": {
+      "yes": "The frozen Widespread snapshot shows claim slop/protocol:0 with verdict accept or status accepted_paid.",
+      "no": "The frozen snapshot does not show an accept verdict for this claim.",
+      "sources": [
+        "https://widespread.fyi/api/state"
+      ],
+      "evidenceSchema": [
+        "claim id",
+        "verdict",
+        "confidence",
+        "model",
+        "signature id",
+        "payout trace"
+      ],
+      "fallback": "If the referenced claim is absent or ambiguous, resolve NO.",
+      "challengeWindowSecs": 300
+    },
+    "risk": {
+      "evidenceQuote": "historical resolution drill",
+      "D1": {
+        "level": 4,
+        "reasoning": "The underlying outcome was produced by an institutional adjudication pipeline."
+      },
+      "D2": {
+        "level": 5,
+        "reasoning": "This is a historical drill, so the outcome is already knowable before expiry."
+      },
+      "D3": {
+        "level": 5,
+        "reasoning": "No technical insider-trading constraint exists on devnet."
+      },
+      "D4": {
+        "level": 2,
+        "reasoning": "The evidence record is already public in a fixed API snapshot."
+      },
+      "D5": {
+        "level": 1,
+        "reasoning": "The historical verdict cannot now be manufactured without rewriting public evidence."
+      }
+    }
+  },
+  {
+    "key": "drill-slopdotcash-1",
+    "kind": "historical-drill",
+    "name": "Drill: did slopdotcash claim 1 verify?",
+    "question": "Did Widespread claim slop/slopdotcash:1 receive an accept verdict?",
+    "widespread": {
+      "type": "claim",
+      "id": "slop/slopdotcash:1",
+      "repo": "slop/slopdotcash",
+      "seq": 1
+    },
+    "durationSecs": 480,
+    "initialPriceBps": 5000,
+    "depositUsdc": 20,
+    "expectedOutcome": "no",
+    "resolution": {
+      "yes": "The frozen Widespread snapshot shows claim slop/slopdotcash:1 with verdict accept or status accepted_paid.",
+      "no": "The frozen snapshot shows rejection, no parseable acceptance, or omits the claim.",
+      "sources": [
+        "https://widespread.fyi/api/state"
+      ],
+      "evidenceSchema": [
+        "claim id",
+        "verdict",
+        "confidence",
+        "model",
+        "signature id",
+        "crosscheck"
+      ],
+      "fallback": "If the referenced claim is absent or ambiguous, resolve NO.",
+      "challengeWindowSecs": 300
+    },
+    "risk": {
+      "evidenceQuote": "historical resolution drill",
+      "D1": {
+        "level": 4,
+        "reasoning": "The underlying outcome was produced by an institutional adjudication pipeline."
+      },
+      "D2": {
+        "level": 5,
+        "reasoning": "This is a historical drill, so the outcome is already knowable before expiry."
+      },
+      "D3": {
+        "level": 5,
+        "reasoning": "No technical insider-trading constraint exists on devnet."
+      },
+      "D4": {
+        "level": 2,
+        "reasoning": "The evidence record is already public in a fixed API snapshot."
+      },
+      "D5": {
+        "level": 1,
+        "reasoning": "The historical verdict cannot now be manufactured without rewriting public evidence."
+      }
+    }
+  },
+  {
+    "key": "drill-slopdotcash-3",
+    "kind": "historical-drill",
+    "name": "Drill: did slopdotcash claim 3 verify?",
+    "question": "Did Widespread claim slop/slopdotcash:3 receive an accept verdict?",
+    "widespread": {
+      "type": "claim",
+      "id": "slop/slopdotcash:3",
+      "repo": "slop/slopdotcash",
+      "seq": 3
+    },
+    "durationSecs": 540,
+    "initialPriceBps": 5000,
+    "depositUsdc": 20,
+    "expectedOutcome": "no",
+    "resolution": {
+      "yes": "The frozen Widespread snapshot shows claim slop/slopdotcash:3 with verdict accept or status accepted_paid.",
+      "no": "The frozen snapshot shows rejection, no parseable acceptance, or omits the claim.",
+      "sources": [
+        "https://widespread.fyi/api/state"
+      ],
+      "evidenceSchema": [
+        "claim id",
+        "verdict",
+        "confidence",
+        "model",
+        "signature id",
+        "crosscheck"
+      ],
+      "fallback": "If the referenced claim is absent or ambiguous, resolve NO.",
+      "challengeWindowSecs": 300
+    },
+    "risk": {
+      "evidenceQuote": "historical resolution drill",
+      "D1": {
+        "level": 4,
+        "reasoning": "The underlying outcome was produced by an institutional adjudication pipeline."
+      },
+      "D2": {
+        "level": 5,
+        "reasoning": "This is a historical drill, so the outcome is already knowable before expiry."
+      },
+      "D3": {
+        "level": 5,
+        "reasoning": "No technical insider-trading constraint exists on devnet."
+      },
+      "D4": {
+        "level": 2,
+        "reasoning": "The evidence record is already public in a fixed API snapshot."
+      },
+      "D5": {
+        "level": 1,
+        "reasoning": "The historical verdict cannot now be manufactured without rewriting public evidence."
+      }
+    }
+  }
+]

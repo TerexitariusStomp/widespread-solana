@@ -1,0 +1,6 @@
+{
+  "repo": "PostOakLabs/anchor-suite",
+  "commit": "b2a0b024d1c62e6bba16f19dcc9c687095a94770",
+  "license": "MIT",
+  "copied": "public/lib/solana.mjs and merkle dependency"
+}

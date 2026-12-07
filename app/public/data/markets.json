@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T06:00:11.186Z",
+  "markets": [
+    {
+      "key": "live-wide-market-1",
+      "marketId": 274131241802130,
+      "marketPda": "B6Z9NB3NHjWAsSW9w7nPGGko2q8JaHQWwTL3Ri5E6M4Z",
+      "creationTx": "49a9A2wAXBXwNKrkUYuofcoLjHSAg7wqwQDWRxQudt86ZkePPRKGfV5MYUPVvxtFcSiSeiBXQvDjT7tjiNLKqhvk",
+      "kind": "live",
+      "name": "Will Widespread market 1 still hold its escrow at the deadline?",
+      "question": "Will funded Widespread market 1 still be open with positive escrow at 2026-12-08 22:00 UTC?",
+      "widespread": {
+        "type": "market",
+        "id": "1",
+        "spec": "Ship a working npm run smoke for widespread-mcp: starts the stdio server, calls wide_bounties via the remote catalog, exits 0 with the tool count printed. PR into the monorepo."
+      },
+      "endsAt": "2026-12-08T22:00:00.000Z",
+      "expectedOutcome": null,
+      "resolution": {
+        "yes": "At 2026-12-08 22:00 UTC, GET /api/markets?market_id=1 returns market.status=\"open\" and market.locked > 0.",
+        "no": "At the deadline the market is paid, cancelled, has zero locked escrow, or the authoritative market record is unavailable/ambiguous.",
+        "sources": [
+          "https://widespread.fyi/api/markets?market_id=1"
+        ],
+        "evidenceSchema": [
+          "market id",
+          "status",
+          "locked escrow amount",
+          "snapshot timestamp",
+          "canonical snapshot hash"
+        ],
+        "fallback": "If the direct market record is unavailable or ambiguous at the deadline, resolve NO rather than exercising discretion.",
+        "challengeWindowSecs": 1800
+      },
+      "resolutionRuleHash": "ec4cad5df8754ce24a80b7e9a4797e35a4dd198bb14bb313fe0914b4449c1aae",
+      "risk": {
+        "score": 62,
+        "band": "elevated",
+        "circuitBreaker": null,
+        "summary": "Nothing stops the people who know the outcome from trading on it themselves.",
+        "dimensions": [
+          {
+            "dimension": "D1",
+            "name": "Outcome Control",
+            "level": 4,
+            "reasoning": "The outcome is whether an institutional work market has completed its escrow lifecycle.",
+            "weight": 0.3
+          },
+          {
+            "dimension": "D2",
+            "name": "Knowledge Circle",
+            "level": 2,
+            "reasoning": "A claimant may learn about a pending payout before the public record updates.",
+            "weight": 0.2
+          },
+          {
+            "dimension": "D3",
+            "name": "Insider Tradability",
+            "level": 5,
+            "reasoning": "The devnet MVP has no technical insider-trading restriction.",
+            "weight": 0.25
+          },
+          {
+            "dimension": "D4",
+            "name": "Disclosure Synchronicity",
+            "level": 3,
+            "reasoning": "The status is exposed through a public API backed by the on-chain market, with some operational publication delay.",
+            "weight": 0.15
+          },
+          {
+            "dimension": "D5",
+            "name": "Outcome Manufacturability",
+            "level": 2,
+            "reasoning": "No trader can unilaterally fabricate the on-chain escrow status, though the resolver/claim process can affect settlement.",
+            "weight": 0.1
+          }
+        ],
+        "notes": [],
+        "methodology": {
+          "upstream": "Aji-Q/levelfield deterministic structural-risk engine",
+          "version": "1.1.0",
+          "interpretation": "structural resolution/manipulation risk; not an outcome prediction"
+        }
+      },
+      "resolver": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi",
+      "semantics": "Price forecasts what the frozen resolution process will certify, not objective truth.",
+      "evidenceStatus": "live-workflow"
+    },
+    {
+      "key": "drill-protocol-0",
+      "marketId": 63787477437117,
+      "marketPda": "FT7q2ucCP8Bj1bnxRDBfjSoWiCMkJrr54AzVcScigBMm",
+      "creationTx": "574NRkyFvrEEhrAHGKGRjcCHzLmmCF77vx5ej1UPzgXVzV8wTGDAg6PcakhVNd5cFSWKUqPp5VoYhQv5qNsRKVFb",
+      "kind": "historical-drill",
+      "name": "Drill: did slop/protocol claim 0 verify?",
+      "question": "Did Widespread claim slop/protocol:0 receive an accept verdict?",
+      "widespread": {
+        "type": "claim",
+        "id": "slop/protocol:0",
+        "repo": "slop/protocol",
+        "seq": 0
+      },
+      "endsAt": null,
+      "expectedOutcome": "yes",
+      "resolution": {
+        "yes": "The frozen Widespread snapshot shows claim slop/protocol:0 with verdict accept or status accepted_paid.",
+        "no": "The frozen snapshot does not show an accept verdict for this claim.",
+        "sources": [
+          "https://widespread.fyi/api/state"
+        ],
+        "evidenceSchema": [
+          "claim id",
+          "verdict",
+          "confidence",
+          "model",
+          "signature id",
+          "payout trace"
+        ],
+        "fallback": "If the referenced claim is absent or ambiguous, resolve NO.",
+        "challengeWindowSecs": 300
+      },
+      "resolutionRuleHash": "9b983d10fd86ccff7176e7d5e0741f17bd98eba11dbc8b5abddc9f29e5b7cfce",
+      "risk": {
+        "score": 71,
+        "band": "elevated",
+        "circuitBreaker": null,
+        "summary": "Nothing stops the people who know the outcome from trading on it themselves.",
+        "dimensions": [
+          {
+            "dimension": "D1",
+            "name": "Outcome Control",
+            "level": 4,
+            "reasoning": "The underlying outcome was produced by an institutional adjudication pipeline.",
+            "weight": 0.3
+          },
+          {
+            "dimension": "D2",
+            "name": "Knowledge Circle",
+            "level": 5,
+            "reasoning": "This is a historical drill, so the outcome is already knowable before expiry.",
+            "weight": 0.2
+          },
+          {
+            "dimension": "D3",
+            "name": "Insider Tradability",
+            "level": 5,
+            "reasoning": "No technical insider-trading constraint exists on devnet.",
+            "weight": 0.25
+          },
+          {
+            "dimension": "D4",
+            "name": "Disclosure Synchronicity",
+            "level": 2,
+            "reasoning": "The evidence record is already public in a fixed API snapshot.",
+            "weight": 0.15
+          },
+          {
+            "dimension": "D5",
+            "name": "Outcome Manufacturability",
+            "level": 1,
+            "reasoning": "The historical verdict cannot now be manufactured without rewriting public evidence.",
+            "weight": 0.1
+          }
+        ],
+        "notes": [],
+        "methodology": {
+          "upstream": "Aji-Q/levelfield deterministic structural-risk engine",
+          "version": "1.1.0",
+          "interpretation": "structural resolution/manipulation risk; not an outcome prediction"
+        }
+      },
+      "resolver": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi",
+      "semantics": "Price forecasts what the frozen resolution process will certify, not objective truth.",
+      "evidenceStatus": "snapshot-available"
+    },
+    {
+      "key": "drill-slopdotcash-1",
+      "marketId": 9402136261921,
+      "marketPda": "Q3rbXitzxmjshi36sY1yDYeVQvyFyYrFKThq9siHV4W",
+      "creationTx": "3uu5DzMYJhpcZzUSfxiGVWkykiSC1mEBxZneTCwtUCXkjpNJb1aBKECkhgBgDhnfRBiLJ5SnMbeF453NDkiLHcA8",
+      "kind": "historical-drill",
+      "name": "Drill: did slopdotcash claim 1 verify?",
+      "question": "Did Widespread claim slop/slopdotcash:1 receive an accept verdict?",
+      "widespread": {
+        "type": "claim",
+        "id": "slop/slopdotcash:1",
+        "repo": "slop/slopdotcash",
+        "seq": 1
+      },
+      "endsAt": null,
+      "expectedOutcome": "no",
+      "resolution": {
+        "yes": "The frozen Widespread snapshot shows claim slop/slopdotcash:1 with verdict accept or status accepted_paid.",
+        "no": "The frozen snapshot shows rejection, no parseable acceptance, or omits the claim.",
+        "sources": [
+          "https://widespread.fyi/api/state"
+        ],
+        "evidenceSchema": [
+          "claim id",
+          "verdict",
+          "confidence",
+          "model",
+          "signature id",
+          "crosscheck"
+        ],
+        "fallback": "If the referenced claim is absent or ambiguous, resolve NO.",
+        "challengeWindowSecs": 300
+      },
+      "resolutionRuleHash": "6d6494c70f1499cfed2d7c5d4775a988ce9630f29b32b902006d7c032a4e53a8",
+      "risk": {
+        "score": 71,
+        "band": "elevated",
+        "circuitBreaker": null,
+        "summary": "Nothing stops the people who know the outcome from trading on it themselves.",
+        "dimensions": [
+          {
+            "dimension": "D1",
+            "name": "Outcome Control",
+            "level": 4,
+            "reasoning": "The underlying outcome was produced by an institutional adjudication pipeline.",
+            "weight": 0.3
+          },
+          {
+            "dimension": "D2",
+            "name": "Knowledge Circle",
+            "level": 5,
+            "reasoning": "This is a historical drill, so the outcome is already knowable before expiry.",
+            "weight": 0.2
+          },
+          {
+            "dimension": "D3",
+            "name": "Insider Tradability",
+            "level": 5,
+            "reasoning": "No technical insider-trading constraint exists on devnet.",
+            "weight": 0.25
+          },
+          {
+            "dimension": "D4",
+            "name": "Disclosure Synchronicity",
+            "level": 2,
+            "reasoning": "The evidence record is already public in a fixed API snapshot.",
+            "weight": 0.15
+          },
+          {
+            "dimension": "D5",
+            "name": "Outcome Manufacturability",
+            "level": 1,
+            "reasoning": "The historical verdict cannot now be manufactured without rewriting public evidence.",
+            "weight": 0.1
+          }
+        ],
+        "notes": [],
+        "methodology": {
+          "upstream": "Aji-Q/levelfield deterministic structural-risk engine",
+          "version": "1.1.0",
+          "interpretation": "structural resolution/manipulation risk; not an outcome prediction"
+        }
+      },
+      "resolver": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi",
+      "semantics": "Price forecasts what the frozen resolution process will certify, not objective truth.",
+      "evidenceStatus": "snapshot-available"
+    },
+    {
+      "key": "drill-slopdotcash-3",
+      "marketId": 71015879753042,
+      "marketPda": "38nANBjxwzHwroH9ibJBDgJPQ4RL78eoSSH16vhHaFwJ",
+      "creationTx": "DaQUVovjQ4YQghDhrmS4ZrdVca76UVQ2aWvbDafsoKY312Eu4Jgjodotm8st2UQPGikQzHmDqxxqh23pytofxr1",
+      "kind": "historical-drill",
+      "name": "Drill: did slopdotcash claim 3 verify?",
+      "question": "Did Widespread claim slop/slopdotcash:3 receive an accept verdict?",
+      "widespread": {
+        "type": "claim",
+        "id": "slop/slopdotcash:3",
+        "repo": "slop/slopdotcash",
+        "seq": 3
+      },
+      "endsAt": null,
+      "expectedOutcome": "no",
+      "resolution": {
+        "yes": "The frozen Widespread snapshot shows claim slop/slopdotcash:3 with verdict accept or status accepted_paid.",
+        "no": "The frozen snapshot shows rejection, no parseable acceptance, or omits the claim.",
+        "sources": [
+          "https://widespread.fyi/api/state"
+        ],
+        "evidenceSchema": [
+          "claim id",
+          "verdict",
+          "confidence",
+          "model",
+          "signature id",
+          "crosscheck"
+        ],
+        "fallback": "If the referenced claim is absent or ambiguous, resolve NO.",
+        "challengeWindowSecs": 300
+      },
+      "resolutionRuleHash": "eaefbdbd7953f948e8c2df2e6dba5d82670ff5d13397a3fef2b55e1906680385",
+      "risk": {
+        "score": 71,
+        "band": "elevated",
+        "circuitBreaker": null,
+        "summary": "Nothing stops the people who know the outcome from trading on it themselves.",
+        "dimensions": [
+          {
+            "dimension": "D1",
+            "name": "Outcome Control",
+            "level": 4,
+            "reasoning": "The underlying outcome was produced by an institutional adjudication pipeline.",
+            "weight": 0.3
+          },
+          {
+            "dimension": "D2",
+            "name": "Knowledge Circle",
+            "level": 5,
+            "reasoning": "This is a historical drill, so the outcome is already knowable before expiry.",
+            "weight": 0.2
+          },
+          {
+            "dimension": "D3",
+            "name": "Insider Tradability",
+            "level": 5,
+            "reasoning": "No technical insider-trading constraint exists on devnet.",
+            "weight": 0.25
+          },
+          {
+            "dimension": "D4",
+            "name": "Disclosure Synchronicity",
+            "level": 2,
+            "reasoning": "The evidence record is already public in a fixed API snapshot.",
+            "weight": 0.15
+          },
+          {
+            "dimension": "D5",
+            "name": "Outcome Manufacturability",
+            "level": 1,
+            "reasoning": "The historical verdict cannot now be manufactured without rewriting public evidence.",
+            "weight": 0.1
+          }
+        ],
+        "notes": [],
+        "methodology": {
+          "upstream": "Aji-Q/levelfield deterministic structural-risk engine",
+          "version": "1.1.0",
+          "interpretation": "structural resolution/manipulation risk; not an outcome prediction"
+        }
+      },
+      "resolver": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi",
+      "semantics": "Price forecasts what the frozen resolution process will certify, not objective truth.",
+      "evidenceStatus": "snapshot-available"
+    }
+  ],
+  "operator": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi"
+}

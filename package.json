@@ -3,18 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Widespread on Solana — PYUSD bounty escrow + content-hash anchored payouts on devnet",
+  "description": "Widespread on Solana \u2014 PYUSD bounty escrow + content-hash anchored payouts on devnet",
   "scripts": {
     "demo": "node src/demo.js",
     "market-demo": "node src/resolution-demo.js",
     "payout": "node src/payout.js",
     "anchor": "node src/anchor.js",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "markets:snapshot": "node scripts/snapshot-widespread.mjs",
+    "markets:propose": "node scripts/propose-resolution.cjs",
+    "markets:resolve": "node scripts/resolve-work-markets.cjs",
+    "verify:proof": "node scripts/verify-resolution-proof.mjs",
+    "licenses": "python3 scripts/license_audit.py",
+    "ratio": "python3 scripts/first_party_ratio.py"
   },
   "dependencies": {
-    "@solana/spl-token": "^0.4.0",
-    "@solana/web3.js": "^1.95.0",
+    "@solana/spl-token": "0.4.14",
+    "@solana/web3.js": "1.98.4",
     "bip39": "^3.1.2",
-    "ed25519-hd-key": "^2.0.0"
+    "ed25519-hd-key": "^2.0.0",
+    "@anchor-lang/core": "1.0.1",
+    "@pm-amm/sdk": "0.2.0",
+    "yaml": "2.9.1"
   }
 }

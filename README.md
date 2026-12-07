@@ -1,54 +1,66 @@
-# widespread-solana
+# Verdict Markets
 
-PYUSD bounty settlement on Solana — the Encode/Aurora leg of the
-widespread verified-work protocol.
+**Trade whether agent work will verify—with every resolution bound to public evidence.**
 
-A bounty market locks **PYUSD** (PayPal's own dollar, Token-2022 on Solana)
-in an escrow keypair. When the bridge verdict accepts a claim, the release
-sends PYUSD **plus a `sha256(claim | verdict)` memo in the same transaction**
-— the payout and its audit anchor are one atomic on-chain record. Nothing is
-mocked: every receipt resolves on devnet explorer.
+Verdict Markets composes the MIT-licensed PREDICT pm-AMM reference app with Widespread claim provenance, a deterministic resolution-risk score, a browser devnet burner, and independently checkable Solana memo proofs.
 
-## Run
+- Live demo: https://verdict-markets.widespread.workers.dev
+- Network: Solana devnet only; mUSDC and devnet SOL have no real value.
+- Market mechanism: deployed PREDICT pm-AMM program; this project does not deploy a custom AMM.
+- Oracle: Widespread public claim/market records. Resolution authority remains centralized in this MVP.
+- Resolution semantics: prices forecast what the frozen resolution process certifies, not objective truth.
 
-```bash
-npm i
-node src/demo.js          # dry run — prints the escrow + what it would send
+## Try it
+
+The app creates a burner wallet in the browser and requests mUSDC from the official pm-AMM faucet. The burner key is stored in localStorage and is only for worthless devnet funds. The faucet may not supply devnet SOL; if a trade fails for fees, copy the displayed devnet address to https://faucet.solana.com.
+
+Curated markets link directly to live pm-AMM accounts:
+
+| Market | Type | Rule |
+|---|---|---|
+| Widespread market 1 escrow at deadline | Forward-looking | At the deadline, the authoritative market record must still be open with positive locked escrow. |
+| `slop/protocol:0` | Historical drill | YES iff the frozen Widespread record has an `accept` verdict. |
+| `slop/slopdotcash:1` | Historical drill | YES iff the frozen Widespread record has an `accept` verdict. |
+| `slop/slopdotcash:3` | Historical drill | YES iff the frozen Widespread record has an `accept` verdict. |
+
+Historical drills are for exercising the resolution lifecycle; they are not represented as novel forecasts or user traction.
+
+## Architecture
+
+1. The forked pm-AMM app reads the deployed program and executes real swaps/claims using `@pm-amm/sdk`.
+2. The curated registry freezes each question, rule, source hierarchy, fallback, resolver, and structural-risk assessment.
+3. `scripts/snapshot-widespread.mjs` fetches the public Widespread records server-side and writes a minimized evidence snapshot with hashes. The browser reads static JSON because the source API does not provide browser CORS.
+4. `scripts/propose-resolution.cjs` checks the evidence rule and that the pm-AMM market expired, then anchors the proposal hash in a memo transaction.
+5. After the disclosed challenge window, `scripts/resolve-work-markets.cjs` calls the actual pm-AMM resolver and anchors the final record.
+6. `scripts/verify-resolution-proof.mjs` uses the MIT PostOak memo verifier to check finalized ledger inclusion, memo bytes, resolver signature, rule/evidence links, and the pm-AMM resolution transaction.
+
+The verifier proves that a named signer committed a digest on the finalized ledger. It does not prove that evidence is true. The resolver is still the market creator; there is no bonded dispute vote or trustless oracle in this build.
+
+## Build and verify
+
+```sh
+npm install
+npm test
+npm run markets:snapshot
+npm run licenses
+npm run ratio
+cd app && npm install && npm run build && npm run type-check
 ```
 
-### Go live on devnet (~2 min)
+Deploy (requires Cloudflare credentials with access to the Widespread account):
 
-1. `node src/demo.js` → copy the printed `escrow` address
-2. Fund it with devnet SOL at https://faucet.solana.com (gas only)
-3. Fund it with devnet PYUSD at the Google Cloud Web3 faucet
-   (mint `CXk2AMBfi3TwaEL2468s6zP8xq9NxTXjp9gjMgzeUynM`)
-4. `CONTRIBUTOR=<recipient-address> DRY=0 node src/demo.js`
-   → prints `anchor sig`, `payout sig`, and an explorer link for the receipt
+```sh
+cd app && npm run deploy
+```
 
-## Why it matters
+Operator wallet is kept at `.keys/verdict-operator.json` (git-ignored). Use only a devnet key. Do not reuse a mainnet key.
 
-- **PYUSD is PayPal's regulated dollar on-chain** — the same asset at
-  market funding and at settlement; PayPal Payouts stays the fiat off-ramp.
-- **Solana is the integrity layer**: content-hash anchors bind
-  repo SHA → attestation → payout into permanent on-chain evidence.
-- **No platform custody**: the escrow is a plain keypair; release conditions
-  are enforced by code, not by an operator. Aurora Intents settles the
-  contributor on any chain they choose.
+## OSS and code composition
 
-  Note: the current Intents demo quotes **USDC (NEAR) → USDC (Solana)** —
-  PYUSD-for-PYUSD on both legs lands when the Intents quote supports it.
+The app is based on the MIT pm-AMM reference application. Selected MIT scoring and Solana memo verification modules are vendored under `third_party/`; exact source commits and notices are recorded there. The project license is Apache-2.0. Run `npm run ratio` to measure first-party runtime LOC against the pinned upstream app and included OSS modules. Current measured first-party share is below 5%.
 
-## Market-resolved bounty (resolution-demo)
+See `THIRD_PARTY_NOTICES.md`, `ORACLE.md`, `PROOFS.md`, `TRACTION.md`, and `/science` in the live app.
 
-`node src/resolution-demo.js` — the escrowed work-market resolved by a
-prediction market: payer locks PYUSD → an LMSR market opens on
-"will this claim verify?" → agents trade outcome odds (API-first,
-headless — Moltbet pattern) → the bridge verdict resolves the market →
-winners redeem and the escrow release lands with the same
-sha256(claim|verdict) memo anchor.
+## Built during the hackathon
 
-`src/market.js` is a Hanson LMSR engine (published math, unlicensed) —
-NOT Paradigm's pm-AMM: its implementations (metaDAO/futarchy) are
-BUSL-1.1 and commercially unusable without a grant. The module surface
-(createMarket/buy/resolve/redeem) is the swap point if a permissive
-pm-AMM lands.
+New work for this submission includes the Verdict market registry and evidence snapshots, oracle panel, resolution lifecycle scripts and artifacts, risk-score integration, burner-wallet wiring, deployment configuration, and submission materials. The underlying pm-AMM program/reference app, SDK, Solana dependencies, and Widespread protocol are pre-existing upstream projects and are attributed as such.

@@ -1,0 +1,20 @@
+{
+  "schema": "verdict-science/v1",
+  "generatedAt": "2026-12-06",
+  "principles": [
+    {"id":"evidence-markets","claim":"Do not claim invention of evidence markets; link trading to evidence-producing work and Widespread's real bounty/evidence workflow.","references":["https://arxiv.org/abs/2606.07434"]},
+    {"id":"oracle-risk","claim":"Prediction-market prices forecast the outcome certified by the declared resolution process, not objective truth. Resolution remains a security and governance problem.","references":["https://arxiv.org/abs/2611.31866"]},
+    {"id":"clarity","claim":"Every market freezes its rules and evidence schema before trading and shows a deterministic structural resolution-risk assessment.","references":["https://arxiv.org/abs/2605.00493","https://github.com/Aji-Q/levelfield"]},
+    {"id":"judge-uncertainty","claim":"Model agreement is not independent evidence when judge errors correlate; display provenance and confidence without equating it to truth.","references":["https://arxiv.org/"]},
+    {"id":"tee-scope","claim":"Provider-TEE signature metadata is not called independently verified TEE proof unless exact request/response bytes and attestation evidence are retained and verified.","references":["https://github.com/nearai/nearai-cloud-verifier"]},
+    {"id":"amm-context","claim":"The deployed pm-AMM is used as-is; cited AMM theory is context, not a claim that this app implements every result in the literature.","references":["https://www.paradigm.xyz/2024/11/pm-amm"]}
+  ],
+  "trustModel": {
+    "marketProgram": "deployed pm-AMM program on Solana devnet",
+    "resolutionAuthority": "market creator authority; centralized in this MVP",
+    "evidenceSource": "public Widespread API snapshots, hashed and committed to the proof record",
+    "memoSemantics": "ledger-ordering anchor proving that the named signer committed the stated digest by a finalized slot; not an external timestamp authority or proof that the content is true",
+    "tee": "metadata only unless exact-byte verification is explicitly recorded",
+    "challenge": "public challenge window; no on-chain bonded dispute mechanism in the MVP"
+  }
+}
