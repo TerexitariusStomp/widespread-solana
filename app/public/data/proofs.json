@@ -76,13 +76,13 @@
         "resolutionTx": "5cDj5KvS5vL6TnuaCBChEHKVBhXagZjeL8ZBtX1ayMxQWM9ePagdAWKMibJMKsw2wmKjmPC8W6JepNN32Eiuu77U",
         "resolutionRuleHash": "9b983d10fd86ccff7176e7d5e0741f17bd98eba11dbc8b5abddc9f29e5b7cfce",
         "evidenceSourceHash": "5b6d4f9721ba22e9a76517ab9abcc6eaa4b741e6ce546dbdbdf1696552b62682",
-        "finalizedAt": "2026-12-06T06:12:57.102Z",
+        "finalizedAt": "2026-12-07T02:32:02.789Z",
         "resolver": "41LNyG1gnbXiL8wLLdMx1SgCZcuCt1zuqhYwBNLe8nCi",
         "cluster": "devnet"
       },
-      "finalHash": "cc2b37c2c92a141acb2f105846418e90934c964947d48691379a1a56a1f2f0a8",
-      "finalMemo": "sha256:cc2b37c2c92a141acb2f105846418e90934c964947d48691379a1a56a1f2f0a8",
-      "finalMemoTx": "3xNKKPBHqVoELwyye8sQjQjiqsK8wtgaTMgqVMU4pE4QFtJyQHyyrFGeqEHhX7opQbQpaYyTyHX1fE2yUbj5WTQi"
+      "finalHash": "daececf3bb0c9bf628f2f88bfde69863b03a8052060509402af04f33da2d33ba",
+      "finalMemo": "sha256:daececf3bb0c9bf628f2f88bfde69863b03a8052060509402af04f33da2d33ba",
+      "finalMemoTx": "62aY84QbtQyxTiStok9k3VNmJ6p5PWpBGm5jyS16PiaxoMt9V56mE1u2X3bq6JDsNM8ttpFGU16xA7srXdkjkkyD"
     },
     {
       "key": "drill-slopdotcash-1",

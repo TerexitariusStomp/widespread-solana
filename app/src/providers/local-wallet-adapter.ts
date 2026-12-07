@@ -79,12 +79,26 @@ export class LocalKeypairWalletAdapter extends BaseSignerWalletAdapter {
 /** Create and fund a devnet-only browser burner wallet. */
 export async function createVerdictBurner(): Promise<LocalKeypairWalletAdapter> {
   const keypair = loadOrCreateBurner("verdict-markets-burner");
-  const { balances, fund } = await ensureFunded(
-    new Connection("https://api.devnet.solana.com", "confirmed"),
-    keypair.publicKey,
-  );
+  const conn = new Connection("https://api.devnet.solana.com", "confirmed");
+  const { balances, fund } = await ensureFunded(conn, keypair.publicKey);
   if (fund && !fund.funded && (balances.sol === 0 || balances.usdc === 0)) {
     throw new Error(fund.reason);
+  }
+  // The upstream faucet's SOL drip is offline (authority below its reserve),
+  // so top up fees from the Solstack community devnet faucet (public API,
+  // one 0.25 SOL drip per wallet per 8h) when the burner can't pay fees.
+  if (balances.sol < 0.002) {
+    try {
+      const res = await fetch("https://solstack.xyz/api/faucet", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ address: keypair.publicKey.toBase58(), amount: 0.25 }),
+      });
+      const body = await res.json();
+      if (body.signature) await conn.confirmTransaction(body.signature, "confirmed");
+    } catch (e) {
+      console.warn("SOL drip fallback failed:", e);
+    }
   }
   return new LocalKeypairWalletAdapter(keypair);
 }

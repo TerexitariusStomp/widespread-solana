@@ -52,11 +52,13 @@ export default function SciencePage() {
       <section className="mt-[28px] border border-line-2 p-[18px]">
         <h2 className="text-[15px] text-text-hi">Trust model in this MVP</h2>
         <ul className="mt-[10px] space-y-[7px] text-[12px] leading-[1.6] text-text-dim">
-          <li>• Trading and binary settlement use the deployed pm-AMM program on Solana devnet.</li>
-          <li>• The market creator is the resolver; there is no bonded challenge vote or trustless oracle in this build.</li>
-          <li>• Memo transactions anchor record hashes and signer identity to finalized ledger slots; they do not prove the record is true.</li>
-          <li>• Historical resolution drills are labeled as such and are not counted as independent user adoption.</li>
-          <li>• Burner keys are stored in browser localStorage and are strictly for worthless devnet funds.</li>
+          {[
+            "Trading and binary settlement use the deployed pm-AMM program on Solana devnet.",
+            "The market creator is the resolver; there is no bonded challenge vote or trustless oracle in this build.",
+            "Memo transactions anchor record hashes and signer identity to finalized ledger slots; they do not prove the record is true.",
+            "Historical resolution drills are labeled as such and are not counted as independent user adoption.",
+            "Burner keys are stored in browser localStorage and are strictly for worthless devnet funds.",
+          ].map((item) => <li key={item}>• {item}</li>)}
         </ul>
       </section>
       <p className="mt-[20px] text-[10px] leading-[1.6] text-muted">

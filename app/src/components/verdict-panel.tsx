@@ -5,46 +5,21 @@ import Link from "next/link";
 import { solscanTxUrl } from "@/lib/constants";
 
 type RegistryMarket = {
-  key: string;
-  marketId: number;
-  kind: string;
-  question: string;
-  resolutionRuleHash: string;
-  resolution: {
-    yes: string;
-    no: string;
-    sources: string[];
-    evidenceSchema: string[];
-    challengeWindowSecs: number;
-  };
+  key: string; marketId: number; question: string; resolutionRuleHash: string; semantics: string;
+  resolution: { yes: string; no: string; sources: string[]; evidenceSchema: string[]; challengeWindowSecs: number };
   widespread: { type: string; id: string; repo?: string; seq?: number };
   risk: { score: number; band: string; summary: string };
-  semantics: string;
 };
 type SnapshotRow = {
-  key: string;
-  sourceHash: string;
+  key: string; sourceHash: string;
   source: {
-    status?: string;
-    claim?: { id?: string; repo?: string; seq?: number };
-    adjudication?: {
-      verdict?: string;
-      confidence?: number;
-      model?: string;
-      signatureId?: string;
-      teeSignature?: unknown;
-    };
-    spec?: string;
-    missing?: boolean;
+    status?: string; spec?: string; missing?: boolean;
+    adjudication?: { verdict?: string; confidence?: number; model?: string; signatureId?: string; teeSignature?: unknown };
   };
 };
 type Proof = {
-  key?: string;
+  key?: string; signature?: string; resolutionTx?: string; finalMemoTx?: string; finalHash?: string;
   proposal?: { key?: string; proposedOutcome: string; challengeUntil: string; evidenceSourceHash: string | null };
-  signature?: string;
-  resolutionTx?: string;
-  finalMemoTx?: string;
-  finalHash?: string;
 };
 
 export function VerdictPanel({ marketId }: { marketId: number }) {
